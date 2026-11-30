@@ -1,3 +1,4 @@
+package SingleThread;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -19,6 +20,9 @@ public class Server{
                 PrintWriter toClient = new PrintWriter(acceptedConnection.getOutputStream(),true);
                 BufferedReader fromClient = new BufferedReader(new InputStreamReader(acceptedConnection.getInputStream()));
                 toClient.println("Hello from the server");
+                fromClient.close();
+                toClient.close();  
+                acceptedConnection.close();
             }catch(Exception ex){
                 ex.printStackTrace();
             }
